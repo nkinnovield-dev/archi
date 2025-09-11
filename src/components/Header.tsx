@@ -16,14 +16,14 @@ export default function Header() {
   const pathname = usePathname();
 
   return (
-    <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-sm border-b border-gray-200">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16">
-          <Link href="/" className="text-2xl font-bold text-black">
+    <header className="sticky top-0 z-50 bg-architect-white/98 backdrop-blur-md border-b border-architect-gray-200">
+      <div className="max-w-7xl mx-auto px-6 lg:px-8">
+        <div className="flex items-center justify-between h-20">
+          <Link href="/" className="font-display text-3xl font-normal tracking-architect text-architect-black hover:text-architect-accent transition-colors duration-300">
             ARCHITECT
           </Link>
           
-          <nav className="flex space-x-8">
+          <nav className="flex space-x-12">
             {navigation.map((item) => {
               const isActive = pathname === item.href || 
                 (item.href === '/' && pathname.startsWith('/projects'));
@@ -32,17 +32,17 @@ export default function Header() {
                 <Link
                   key={item.name}
                   href={item.href}
-                  className={`relative px-3 py-2 text-sm font-medium transition-colors hover:text-gray-600 ${
-                    isActive ? 'text-black' : 'text-gray-500'
+                  className={`relative px-4 py-3 text-xs font-primary font-light tracking-widest transition-all duration-300 hover:text-architect-accent ${
+                    isActive ? 'text-architect-black' : 'text-architect-gray-600'
                   }`}
                 >
                   {item.name}
                   {isActive && (
                     <motion.div
-                      className="absolute bottom-0 left-0 right-0 h-0.5 bg-black"
+                      className="absolute bottom-0 left-0 right-0 h-px bg-architect-accent"
                       layoutId="underline"
                       initial={false}
-                      transition={{ type: "spring", stiffness: 300, damping: 30 }}
+                      transition={{ type: "spring", stiffness: 400, damping: 40 }}
                     />
                   )}
                 </Link>

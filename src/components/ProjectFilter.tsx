@@ -11,24 +11,24 @@ interface ProjectFilterProps {
 
 export default function ProjectFilter({ categories, activeFilter, onFilterChange }: ProjectFilterProps) {
   return (
-    <div className="flex flex-wrap gap-2 mb-12">
+    <div className="flex flex-wrap gap-8 mb-16 justify-center">
       {categories.map((category) => (
         <button
           key={category}
           onClick={() => onFilterChange(category)}
-          className={`relative px-6 py-2 text-sm font-medium transition-colors ${
+          className={`relative px-8 py-4 font-primary text-xs font-light tracking-widest transition-all duration-300 ${
             activeFilter === category 
-              ? 'text-black' 
-              : 'text-gray-500 hover:text-gray-700'
+              ? 'text-architect-black' 
+              : 'text-architect-gray-500 hover:text-architect-accent'
           }`}
         >
-          {category}
+          {category.toUpperCase()}
           {activeFilter === category && (
             <motion.div
-              className="absolute bottom-0 left-0 right-0 h-0.5 bg-black"
+              className="absolute bottom-0 left-0 right-0 h-px bg-architect-accent"
               layoutId="filter-underline"
               initial={false}
-              transition={{ type: "spring", stiffness: 300, damping: 30 }}
+              transition={{ type: "spring", stiffness: 400, damping: 40 }}
             />
           )}
         </button>

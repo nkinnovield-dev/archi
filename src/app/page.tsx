@@ -1,72 +1,57 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { projects } from '@/data/projects';
-import ProjectCard from '@/components/ProjectCard';
-import ProjectFilter from '@/components/ProjectFilter';
+import BIGProjectCard from '@/components/BIGProjectCard';
+import ProjectPortfolio from '@/components/ProjectPortfolio';
+import { Project } from '@/types';
 
 export default function Home() {
-  const [activeFilter, setActiveFilter] = useState('All');
+  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+  const [scrollY, setScrollY] = useState(0);
   
-  const categories = ['All', 'Residential', 'Commercial', 'Cultural', 'Public'];
-  
-  const filteredProjects = activeFilter === 'All' 
-    ? projects 
-    : projects.filter(project => project.typology === activeFilter);
-  
-  const featuredProjects = projects.filter(project => project.featured);
+  useEffect(() => {
+    const handleScroll = () => setScrollY(window.scrollY);
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  const openProject = (project: Project) => {
+    setSelectedProject(project);
+    document.body.style.overflow = 'hidden';
+  };
+
+  const closeProject = () => {
+    setSelectedProject(null);
+    document.body.style.overflow = 'auto';
+  };
 
   return (
-    <div className="min-h-screen">
-      {/* Hero Section */}
-      <section className="relative py-24 bg-black text-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-4xl">
-            <h1 className="text-5xl md:text-7xl font-bold mb-8 leading-tight">
-              INNOVATIVE
-              <br />
-              ARCHITECTURE
-              <br />
-              FOR TOMORROW
-            </h1>
-            <p className="text-xl md:text-2xl text-gray-300 leading-relaxed max-w-2xl">
-              We create spaces that inspire, sustain, and transform communities through 
-              thoughtful design and innovative solutions.
-            </p>
-          </div>
+    <>
+      <div className="min-h-screen bg-architect-white">
+        {/* Projects Stream - BIG.dk Style */}
+        <div className="max-w-6xl mx-auto px-4 md:px-8 py-16">
+          {projects.map((project, index) => (
+            <BIGProjectCard 
+              key={project.id} 
+              project={project} 
+              index={index}
+              scrollY={scrollY}
+              onProjectClick={openProject}
+            />
+          ))}
         </div>
-      </section>
+      </div>
 
-      {/* Featured Projects */}
-      <section className="py-16 bg-gray-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-3xl font-bold mb-12">Featured Projects</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {featuredProjects.map((project, index) => (
-              <ProjectCard key={project.id} project={project} index={index} />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* All Projects */}
-      <section className="py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-3xl font-bold mb-8">All Projects</h2>
-          
-          <ProjectFilter
-            categories={categories}
-            activeFilter={activeFilter}
-            onFilterChange={setActiveFilter}
-          />
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {filteredProjects.map((project, index) => (
-              <ProjectCard key={project.id} project={project} index={index} />
-            ))}
-          </div>
-        </div>
-      </section>
-    </div>
+      {/* Full-screen Project Portfolio */}
+      {selectedProject && (
+        <ProjectPortfolio 
+          project={selectedProject}
+          onClose={closeProject}
+          allProjects={projects}
+          onProjectChange={setSelectedProject}
+        />
+      )}
+    </>
   );
 }

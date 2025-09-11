@@ -2,6 +2,22 @@
 
 :root {
   --font-inter: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  
+  /* Professional Architect Color Palette */
+  --architect-black: #1a1a1a;
+  --architect-charcoal: #2a2a2a;
+  --architect-gray-900: #111111;
+  --architect-gray-800: #1e1e1e;
+  --architect-gray-700: #374151;
+  --architect-gray-600: #4b5563;
+  --architect-gray-500: #6b7280;
+  --architect-gray-400: #9ca3af;
+  --architect-gray-300: #d1d5db;
+  --architect-gray-200: #e5e7eb;
+  --architect-gray-100: #f3f4f6;
+  --architect-white: #fefefe;
+  --architect-accent: #c9a961;
+  --architect-accent-light: #e6d7a3;
 }
 
 * {
@@ -11,9 +27,13 @@
 }
 
 body {
-  font-family: var(--font-inter);
+  font-family: var(--font-source-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  color: var(--architect-gray-900);
+  background-color: var(--architect-white);
+  line-height: 1.6;
+  letter-spacing: -0.01em;
 }
 
 .fade-in {
@@ -31,10 +51,95 @@ body {
   }
 }
 
+/* Professional hover effects */
 .hover-scale {
-  transition: transform 0.3s ease;
+  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
 
 .hover-scale:hover {
-  transform: scale(1.02);
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+}
+
+/* Typography styles */
+.heading-display {
+  font-family: var(--font-playfair);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.heading-primary {
+  font-family: var(--font-inter);
+  font-weight: 300;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  text-transform: uppercase;
+}
+
+.body-elegant {
+  font-family: var(--font-source-sans);
+  font-weight: 400;
+  line-height: 1.7;
+  letter-spacing: 0.01em;
+}
+
+/* Professional spacing */
+.section-padding {
+  padding-top: 5rem;
+  padding-bottom: 5rem;
+}
+
+@media (min-width: 768px) {
+  .section-padding {
+    padding-top: 8rem;
+    padding-bottom: 8rem;
+  }
+}
+
+/* Elegant borders and dividers */
+.elegant-border {
+  border: 1px solid var(--architect-gray-200);
+}
+
+.elegant-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, var(--architect-gray-300) 50%, transparent 100%);
+}
+
+/* BIG.dk Style Animations */
+.cursor-w-resize {
+  cursor: w-resize;
+}
+
+.cursor-e-resize {
+  cursor: e-resize;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom scrollbar for portfolio */
+.portfolio-scroll::-webkit-scrollbar {
+  width: 2px;
+}
+
+.portfolio-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.portfolio-scroll::-webkit-scrollbar-thumb {
+  background: var(--architect-accent);
+  border-radius: 1px;
+}
+
+/* Image zoom effects */
+.image-zoom {
+  transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.image-zoom:hover {
+  transform: scale(1.05);
 }
