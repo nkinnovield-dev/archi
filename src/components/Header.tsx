@@ -20,7 +20,7 @@ export default function Header() {
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         <div className="flex items-center justify-between h-20">
           <Link href="/" className="font-display text-3xl font-normal tracking-architect text-architect-black hover:text-architect-accent transition-colors duration-300">
-            ARCHITECT
+            ASD STUDIO
           </Link>
           
           <nav className="flex space-x-12">

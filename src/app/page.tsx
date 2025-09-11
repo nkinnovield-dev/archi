@@ -30,7 +30,8 @@ export default function Home() {
     <>
       <div className="min-h-screen bg-architect-white">
         {/* Projects Stream - BIG.dk Style */}
-        <div className="max-w-6xl mx-auto px-4 md:px-8 py-16">
+        <div className="w-full flex justify-center py-16">
+          <div className="w-full max-w-5xl px-4 md:px-8">
           {projects.map((project, index) => (
             <BIGProjectCard 
               key={project.id} 
@@ -40,6 +41,7 @@ export default function Home() {
               onProjectClick={openProject}
             />
           ))}
+          </div>
         </div>
       </div>
 

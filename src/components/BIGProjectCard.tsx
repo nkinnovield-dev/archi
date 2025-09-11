@@ -55,10 +55,11 @@ export default function BIGProjectCard({ project, index, scrollY, onProjectClick
         onClick={handleClick}
       >
         {/* Project Image */}
-        <div 
-          ref={imageRef}
-          className="relative w-full aspect-[3/2] overflow-hidden bg-architect-gray-100 mb-10 rounded-sm mx-auto max-w-4xl"
-        >
+        <div className="flex justify-center w-full mb-10">
+          <div 
+            ref={imageRef}
+            className="relative w-full max-w-4xl aspect-[3/2] overflow-hidden bg-architect-gray-100 rounded-sm"
+          >
           {/* Project metadata overlay on left top */}
           <div className="absolute top-4 left-4 z-10 bg-architect-black/60 backdrop-blur-sm px-3 py-2 rounded-sm">
             <h3 className="font-primary text-xs text-architect-white tracking-wider uppercase mb-1">
@@ -92,33 +93,36 @@ export default function BIGProjectCard({ project, index, scrollY, onProjectClick
               priority={index < 3}
             />
           </motion.div>
+          </div>
         </div>
 
         {/* Project Details */}
-        <div className="space-y-6 max-w-4xl mx-auto">
-          {/* Year and Status */}
-          <div className="flex items-center justify-center space-x-8">
-            <span className="font-primary text-sm tracking-wider text-architect-gray-500 uppercase">
-              {project.year}
-            </span>
-            <span className="text-architect-accent">•</span>
-            <span className="font-primary text-sm tracking-wider text-architect-gray-500 uppercase capitalize">
-              {project.status}
-            </span>
-          </div>
+        <div className="flex justify-center w-full">
+          <div className="space-y-6 max-w-4xl text-center">
+            {/* Year and Status */}
+            <div className="flex items-center justify-center space-x-8">
+              <span className="font-primary text-sm tracking-wider text-architect-gray-500 uppercase">
+                {project.year}
+              </span>
+              <span className="text-architect-accent">•</span>
+              <span className="font-primary text-sm tracking-wider text-architect-gray-500 uppercase capitalize">
+                {project.status}
+              </span>
+            </div>
 
-          {/* Project Meta */}
-          <div className="flex items-center justify-center space-x-6 font-primary text-xs text-architect-gray-400 uppercase tracking-widest">
-            <span>{project.typology}</span>
-            <span className="text-architect-accent">•</span>
-            <span>{project.size}</span>
-          </div>
+            {/* Project Meta */}
+            <div className="flex items-center justify-center space-x-6 font-primary text-xs text-architect-gray-400 uppercase tracking-widest">
+              <span>{project.typology}</span>
+              <span className="text-architect-accent">•</span>
+              <span>{project.size}</span>
+            </div>
 
-          {/* Project Description */}
-          <div className="max-w-3xl mx-auto text-center">
-            <p className="body-elegant text-base md:text-lg text-architect-gray-700 leading-elegant">
-              {project.description}
-            </p>
+            {/* Project Description */}
+            <div className="max-w-3xl mx-auto">
+              <p className="body-elegant text-base md:text-lg text-architect-gray-700 leading-elegant">
+                {project.description}
+              </p>
+            </div>
           </div>
         </div>
       </div>
