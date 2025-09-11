@@ -10,9 +10,11 @@ interface BIGProjectCardProps {
   index: number;
   scrollY: number;
   onProjectClick: (project: Project) => void;
+  viewMode?: 'default' | 'project';
+  isSelected?: boolean;
 }
 
-export default function BIGProjectCard({ project, index, scrollY, onProjectClick }: BIGProjectCardProps) {
+export default function BIGProjectCard({ project, index, scrollY, onProjectClick, viewMode = 'default', isSelected = false }: BIGProjectCardProps) {
   const [isHovered, setIsHovered] = useState(false);
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
   const cardRef = useRef<HTMLDivElement>(null);
@@ -45,7 +47,9 @@ export default function BIGProjectCard({ project, index, scrollY, onProjectClick
     <motion.div
       ref={cardRef}
       style={{ scale, opacity }}
-      className="mb-40 first:mt-24 last:mb-48"
+      className={`mb-40 first:mt-24 last:mb-48 transition-all duration-300 ${
+        isSelected && viewMode === 'project' ? 'ring-2 ring-architect-accent' : ''
+      }`}
     >
       <div 
         className="group cursor-pointer"
