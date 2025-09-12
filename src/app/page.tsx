@@ -172,7 +172,7 @@ export default function Home() {
           <div className="fixed inset-0 z-50 select-none">
             {/* Top 1/5 - Click to close */}
             <div 
-              className="h-[20%] bg-architect-black/60 backdrop-blur-sm cursor-pointer"
+              className="h-[20%] bg-architect-black/20 backdrop-blur-sm cursor-pointer"
               onClick={closeProject}
             />
             
@@ -198,6 +198,18 @@ export default function Home() {
                   <div>← → Swipe/Keys Images</div>
                   <div>↑ ↓ Swipe/Keys Projects</div>
                   <div>ESC Close</div>
+                </div>
+              </div>
+
+              {/* Project Page Numbers */}
+              <div className="absolute top-6 right-20 z-60 text-architect-white text-sm font-primary tracking-wider">
+                <div className="text-right space-y-1">
+                  <div className="text-architect-accent">
+                    Project {projects.findIndex(p => p.id === selectedProject.id) + 1}/{projects.length}
+                  </div>
+                  <div>
+                    Image {currentImageIndex + 1}/{selectedProject.images.length}
+                  </div>
                 </div>
               </div>
 
@@ -315,7 +327,7 @@ export default function Home() {
             
             {/* Bottom 1/5 - Click to close */}
             <div 
-              className="h-[20%] bg-architect-black/60 backdrop-blur-sm cursor-pointer"
+              className="h-[20%] bg-architect-black/20 backdrop-blur-sm cursor-pointer"
               onClick={closeProject}
             />
           </div>
