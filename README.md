@@ -111,3 +111,4 @@ The application is served through nginx at `/architect/` path with proper static
 ---
 
 *A modern architecture portfolio showcasing innovative design solutions and professional presentation.*
+# archi
